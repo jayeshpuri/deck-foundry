@@ -33,6 +33,7 @@ styles.css        tokens in :root, shared chrome, components, slide rules
 deck.js           Reveal setup, jump menu, cover chooser, accents, pace planner
 AGENTS.md         first question + branching flow + build and QA rules
 README            this file
+LICENSE           MIT (bundled skills and Reveal.js keep their own licenses)
 skills/           frontend-design, html-slides, humanizer, i-have-adhd
 vendor/reveal/    local Reveal.js
 assets/fonts/     Bricolage Grotesque, Instrument Sans, Instrument Serif, JetBrains Mono
