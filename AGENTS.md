@@ -1,7 +1,7 @@
 # AGENTS.md — Deck Foundry
 
 This repo is an agent-ready template for 16:9 HTML slide decks.
-It opens as a working 9-slide starter. Replace the content, keep the quality bar.
+It opens as a working 10-slide starter, one complete theme per slide. Treat it as a theme sampler: keep the looks that serve the talk, replace the copy, keep the quality bar.
 
 ## Read first
 
@@ -57,15 +57,18 @@ Build immediately after stating the plan. Do not ask the user to choose fonts or
 Ask these four questions one at a time. Each answer updates the plan.
 
 1. **Occasion and light/dark** — "What is the deck for, and should it feel like paper, a console, or a poster?"
-2. **Palette** — offer three presets plus "give me hex codes" and "agent decides":
+2. **Palette** — offer these presets plus "give me hex codes" and "agent decides":
    - **Signal Paper** — paper `#F2F3EE`, ink `#111514`, accent `#2438FF`, lime `#D7F53A`, signal `#FF4D2E`, teal `#007E6C`.
-   - **Archive Ink** — ink `#151515`, paper `#F7F4EC`, oxblood `#9F1D2C`, ochre `#D9A441`, sage `#6F8F72`.
-   - **Night Terminal** — base `#0E1110`, text `#EDEFE8`, lime `#C8F135`, sky `#6FA8FF`, coral `#FF6B4A`.
-3. **Typography** — offer three pairings plus "I'll give fonts":
-   - **Studio** — Bricolage Grotesque + Instrument Sans + Instrument Serif italic + JetBrains Mono (already bundled).
+   - **Vermilion & Pine** — bone `#F3EEE5`, ink `#1C1A17`, vermilion `#C53229`, pine `#1F5A46`, mist `#DDE7DA`.
+   - **Monochrome** — black `#0B0B0B`, white `#F3F3EE`, ash `#8F8F8A`, slate `#4A4A47`, ink `#1C1C1A`.
+   - **Night Terminal** — base `#0A0F0D`, panel `#111A16`, lime `#C8F135`, sky `#6FA8FF`, coral `#FF6B4A`.
+   - **Japanese / Yohaku** — washi `#F2ECDF`, indigo `#1E3552`, vermilion `#B83A2E`, sumi `#1E1C19`.
+3. **Typography** — offer these pairings plus "I'll give fonts". All are bundled:
+   - **Studio** — Bricolage Grotesque + Instrument Sans + Instrument Serif italic + JetBrains Mono.
    - **Editorial** — Fraunces + Public Sans + JetBrains Mono.
    - **Technical** — Archivo + IBM Plex Sans + JetBrains Mono.
-   If the user names fonts, fetch the `.woff2` files into `assets/fonts/` and add `@font-face` rules. Keep everything local.
+   - **Japanese editorial** — Shippori Mincho (kanji subset) + Instrument Serif + Instrument Sans.
+   If the user names new fonts, fetch the `.woff2` files into `assets/fonts/` and add `@font-face` rules. Keep everything local.
 4. **Density and motion** — "Airy and calm", "Balanced", or "Dense instrument panel"; then "Subtle", "Lively", or "None".
 
 Then ask for the compact brief from the "Let the agent cook" section (topic, audience, occasion/length, must-haves, references). Write the five-line design plan and build.
@@ -98,8 +101,10 @@ After the pick, write the five-line design plan and build. Do not ask more desig
 - Every `<section>` has `data-title` and `data-slide`; the cover states the true slide count.
 - Edit tokens first. They live in `:root` at the top of `styles.css`:
   `--paper`, `--paper-2`, `--plate`, `--ink`, `--ink-2`, `--ink-3`, `--rule`, `--blue`, `--lime`, `--ember`, `--teal`, `--gold`, and the four font stacks `--display`, `--sans`, `--serif`, `--mono`.
-- Reuse the starter patterns: `cover`, `opener blue|ink|teal|lime`, `claim + sub`, `instrument` dark panel, `code-card` / `tok-*` syntax spans, `take` line, `closing`.
+- The starter demonstrates ten complete looks, each scoped to its section: `cover` (Signal Paper), `.theme-cobalt`, `.theme-butter`, `.var-vermilion`, `.var-mono`, `.var-night`, `.var-japan`, `.theme-pink`, `.theme-mint`, and `.closing.theme-oxide`. Reuse a block, remix two, or write a new scoped theme.
+- Reusable pieces: `opener blue|ink|teal|lime`, `claim + sub`, `instrument` dark panel, `code-card` / `tok-*` syntax spans, `take` line, `closing`.
 - Keep all assets local: `assets/fonts/`, `vendor/reveal/`, `assets/logos/`. No CDN links. If you need KaTeX or another library, vendor it and load it locally.
+- The Japanese theme uses a tiny Shippori Mincho subset for 余白 型 間 自然 静寂. For other kanji, fetch a new subset from Google Fonts with its `text=` parameter.
 - Code snippets use `tok-kw`, `tok-fn`, `tok-cls`, `tok-str`, `tok-num`, `tok-com` spans for syntax colour. Plain code blocks are fine too.
 - Interactive controls must work with mouse and keyboard, show focus rings, and respect `prefers-reduced-motion`.
 - No autoplay that cannot be stopped. No dead buttons. Sliders update a real value.
@@ -111,7 +116,7 @@ After the pick, write the five-line design plan and build. Do not ask more desig
 
 1. Run `python3 -m http.server 8000` in this folder and open `http://localhost:8000`.
 2. Capture every slide at 1440 × 900. Check: no clipped text, no overlapping labels, no slide content outside the section.
-3. Open every dark panel in its initial state and after each interaction. Check the cover chooser, accent switcher, and pace slider if they still exist.
+3. Open every interactive slide in its initial state and after each interaction. Check the cover chooser, accent switcher, and pace slider if they still exist.
 4. Check keyboard: arrow keys navigate; Space on a focused button/input does not change slide; Esc opens the overview; slide number opens the jump menu.
 5. Confirm zero console errors and zero external network requests:
    `performance.getEntriesByType('resource').filter(r => /^https?:/.test(r.name)).length === 0`.
