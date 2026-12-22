@@ -1,0 +1,52 @@
+DECK FOUNDRY
+============
+
+An agent-ready template for 16:9 HTML slide decks.
+9 starter slides. 3 live controls. 4 bundled skills. No build step.
+
+Run it
+1. cd deck-foundry
+2. python3 -m http.server 8000
+3. Open http://localhost:8000
+
+Controls
+- Right arrow or Space: next slide
+- Left arrow: previous slide
+- Esc: slide overview
+- Click the slide number (bottom left): jump menu
+- Cover: click the three decisions to see what the agent asks next
+- Slide 4: switch the accent colour live
+- Slide 8: drag the slot length to plan pace
+
+Start a real deck
+Paste this folder into a new repo, then tell your agent to read AGENTS.md.
+The agent asks ONE question first:
+  1. Let the agent cook
+  2. I'll pick fonts and colours
+  3. Show me three directions
+It asks different follow-ups for each answer: a five-line design plan, four
+guided choices, or three named art directions. You pick the look, or delegate it.
+
+Files
+index.html        9 starter slides and copy
+styles.css        tokens in :root, shared chrome, components, slide rules
+deck.js           Reveal setup, jump menu, cover chooser, accents, pace planner
+AGENTS.md         first question + branching flow + build and QA rules
+README            this file
+skills/           frontend-design, html-slides, humanizer, i-have-adhd
+vendor/reveal/    local Reveal.js
+assets/fonts/     Bricolage Grotesque, Instrument Sans, Instrument Serif, JetBrains Mono
+
+Edit the look
+- Palette, fonts, and spacing tokens live at the top of styles.css in :root.
+- Change --blue (with --blue-2, --blue-bright, --blue-soft) to re-accent the deck.
+- Start copy and slide order in index.html. Each section has data-title and data-slide.
+- Reuse the patterns already there: cover, opener, claim + evidence, instrument panel,
+  code card, take line, closing.
+- Keep fonts, Reveal, and any media local. No CDN links.
+- After edits, open at 1440x900 and 2000x1125. Check every slide for clipped text.
+
+Repo
+Name: deck-foundry
+Remote: git@github.com:jayeshpuri/deck-foundry.git
+Branch: master

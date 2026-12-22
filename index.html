@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deck Foundry — HTML slide template</title>
+  <meta name="description" content="An agent-ready 16:9 HTML slide template. The agent asks how much control you want over fonts and colour, then builds the deck.">
+  <link rel="stylesheet" href="vendor/reveal/dist/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- =============================================================== 01 COVER -->
+<section class="cover" data-title="Cover" data-slide="cover">
+  <div class="inner">
+    <div class="cover-top">
+      <span class="brandline"><i class="brand-node"></i>Deck Foundry</span>
+      <span class="cover-meta">HTML slide template · v1</span>
+    </div>
+
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <p class="cover-kicker">A local-first 16:9 Reveal template</p>
+        <h1>Start with<br>one question.</h1>
+        <p class="lede">Then let the agent cook, or pick the fonts and colours yourself. This template makes the first move a conversation, not a guess.</p>
+      </div>
+
+      <div class="cover-visual">
+        <div class="instrument decision-board">
+          <div class="inst-head">
+            <span class="inst-label">Decision 01 / the look</span>
+            <span class="inst-meta">you choose</span>
+          </div>
+          <p class="decision-q">Who picks fonts and colour?</p>
+          <div class="decision-list" role="group" aria-label="Choose who picks the look">
+            <button type="button" class="decision is-selected" data-choice="cook" aria-pressed="true">
+              <span class="d-no">1</span>
+              <span class="d-body"><b>Let the agent cook</b><small>I choose palette, type, layout, and motion.</small></span>
+              <span class="d-tag">Recommended</span>
+            </button>
+            <button type="button" class="decision" data-choice="pick" aria-pressed="false">
+              <span class="d-no">2</span>
+              <span class="d-body"><b>I'll pick fonts and colour</b><small>Four short choices, then I build.</small></span>
+              <span class="d-tag">Guided</span>
+            </button>
+            <button type="button" class="decision" data-choice="compare" aria-pressed="false">
+              <span class="d-no">3</span>
+              <span class="d-body"><b>Show me three directions</b><small>Three distinct looks. Pick one or remix.</small></span>
+              <span class="d-tag">Compare</span>
+            </button>
+          </div>
+          <div class="decision-readout">
+            <span class="k">What happens next</span>
+            <p id="decision-readout">A five-line design plan: palette, type, layout, colour meaning, motion. Then I build without asking again.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-foot">
+      <div class="cover-col"><span class="k">First question</span><span class="cover-val">Cook, pick, or compare three directions.</span></div>
+      <div class="cover-col"><span class="k">Inside</span><span class="cover-val">9 slides, 3 live controls, 4 skills.</span></div>
+      <div class="cover-col"><span class="k">Files</span><span class="cover-val">AGENTS.md · index.html · styles.css · deck.js</span></div>
+    </div>
+  </div>
+  <aside class="notes">Click the three options on the right to see what the agent asks next. Then press the right arrow. The deck is a working starter: replace its copy, keep the structure.</aside>
+</section>
+
+<!-- =============================================================== 02 QUESTION FLOW -->
+<section data-title="The first question" data-slide="protocol">
+  <div class="inner">
+    <div class="topline">
+      <span class="part-tag"><i class="mk blue"></i>The protocol / first response</span>
+      <span class="context">Question flow</span>
+    </div>
+    <div class="head">
+      <h2 class="claim">The agent asks before it designs.</h2>
+      <p class="sub">One opening question decides what gets asked next. Nobody should be interrogated about fonts they never wanted to pick.</p>
+    </div>
+
+    <div class="body">
+      <div class="branch-grid">
+        <article class="branch" style="--bc:var(--blue)">
+          <div class="branch-top"><span class="branch-k">If option 1</span><span class="branch-flag">Recommended</span></div>
+          <h3>Let the agent cook</h3>
+          <p class="branch-lead">You answer one compact brief. The agent picks the look and shows its plan before building.</p>
+          <div class="branch-steps">
+            <div><span>01</span>Five-line design plan</div>
+            <div><span>02</span>Palette, type, layout, motion</div>
+            <div><span>03</span>Build without more design questions</div>
+          </div>
+          <div class="branch-out"><span class="k">You get</span>A finished deck and stated assumptions.</div>
+        </article>
+
+        <article class="branch" style="--bc:var(--teal)">
+          <div class="branch-top"><span class="branch-k">If option 2</span><span class="branch-tag">Guided</span></div>
+          <h3>I'll pick fonts and colour</h3>
+          <p class="branch-lead">Four choices, one at a time. Every answer updates the tokens before anything gets built.</p>
+          <div class="branch-steps">
+            <div><span>01</span>Occasion and light or dark</div>
+            <div><span>02</span>Palette: preset or hex codes</div>
+            <div><span>03</span>Type pairing, density, motion</div>
+          </div>
+          <div class="branch-out"><span class="k">You get</span>A deck that looks like your call.</div>
+        </article>
+
+        <article class="branch" style="--bc:var(--ember)">
+          <div class="branch-top"><span class="branch-k">If option 3</span><span class="branch-tag">Compare</span></div>
+          <h3>Show me three directions</h3>
+          <p class="branch-lead">Send the brief once. Get three genuinely different named looks, then pick or remix.</p>
+          <div class="branch-steps">
+            <div><span>01</span>Three named art directions</div>
+            <div><span>02</span>Five hexes and fonts in each</div>
+            <div><span>03</span>Pick one, or mix two</div>
+          </div>
+          <div class="branch-out"><span class="k">You get</span>A comparison, not a menu of guesses.</div>
+        </article>
+      </div>
+
+      <div class="take">
+        <span class="take-k">Keep this</span>
+        <p>Design control is a setting, not a personality test. Ask once, then respect the answer.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">The first message is one question with three options. Option 1 leads to a compact brief and a five-line design plan. Option 2 leads to four single questions. Option 3 leads to three art directions. Full wording lives in AGENTS.md.</aside>
+</section>
+
+<!-- =============================================================== 03 OPENER -->
+<section class="opener ink" data-title="Part 1: The system" data-slide="opener">
+  <div class="inner">
+    <div class="topline">
+      <span class="part-tag"><i class="mk lime"></i>Part 1</span>
+      <span class="context">The system / three topics</span>
+    </div>
+    <div class="opener-body">
+      <div class="opener-copy">
+        <h1>Give every deck a point of view.</h1>
+        <p class="opener-sub">Palette, type, and a canvas with room to breathe. Set the tokens once; every slide follows.</p>
+        <p class="opener-note">Nothing here is a theme you have to fight. Change the variables, not the rules.</p>
+      </div>
+      <div class="opener-side">
+        <div class="opener-figure">
+          <svg viewBox="0 0 480 150" role="img" aria-label="Six palette swatches with labels">
+            <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="rgba(242,243,238,.72)">
+              <text x="16" y="24">one palette / six jobs</text>
+            </g>
+            <g stroke="rgba(17,21,20,.28)" stroke-width="1.2">
+              <rect x="16" y="40" width="64" height="54" rx="5" fill="#F2F3EE"/>
+              <rect x="94" y="40" width="64" height="54" rx="5" fill="#111514" stroke="#F2F3EE"/>
+              <rect x="172" y="40" width="64" height="54" rx="5" fill="#2438FF" stroke="#111514"/>
+              <rect x="250" y="40" width="64" height="54" rx="5" fill="#D7F53A" stroke="#111514"/>
+              <rect x="328" y="40" width="64" height="54" rx="5" fill="#FF4D2E" stroke="#111514"/>
+              <rect x="406" y="40" width="58" height="54" rx="5" fill="#007E6C" stroke="#111514"/>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="rgba(242,243,238,.86)" text-anchor="middle">
+              <text x="48" y="116">paper</text><text x="126" y="116">ink</text><text x="204" y="116">accent</text>
+              <text x="282" y="116">lime</text><text x="360" y="116">signal</text><text x="435" y="116">teal</text>
+            </g>
+          </svg>
+        </div>
+        <div class="opener-index">
+          <div class="oi-head">In this part</div>
+          <ol>
+            <li><span>01</span>Tokens and typography</li>
+            <li><span>02</span>Canvas and safe area</li>
+            <li><span>03</span>Code and files</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Part 1 is the system layer. Tokens first, then the fixed canvas, then the three files that make the deck run. The starter is already wired to these tokens.</aside>
+</section>
+
+<!-- =============================================================== 04 TOKENS -->
+<section data-title="Tokens and type" data-slide="tokens">
+  <div class="inner">
+    <div class="topline">
+      <span class="part-tag"><i class="mk blue"></i>Part 1 / visual language</span>
+      <span class="context">Live control</span>
+    </div>
+    <div class="head">
+      <h2 class="claim">Change the tokens, change the whole deck.</h2>
+      <p class="sub">Every colour, face, and surface reads from the variables at the top of styles.css. Re-theme without hunting through rules.</p>
+    </div>
+
+    <div class="body">
+      <div class="tokens-layout">
+        <div class="token-panel">
+          <div class="tp-head"><span class="k">Palette</span><span class="tp-meta">six jobs, not six moods</span></div>
+          <div class="swatch-grid">
+            <div class="swatch"><i style="background:var(--paper)"></i><b>Paper</b><span>#F2F3EE</span></div>
+            <div class="swatch"><i style="background:var(--ink)"></i><b>Ink</b><span>#111514</span></div>
+            <div class="swatch"><i id="accent-swatch" style="background:var(--blue)"></i><b>Accent</b><span id="accent-hex">#2438FF</span></div>
+            <div class="swatch"><i style="background:var(--lime)"></i><b>Lime</b><span>#D7F53A</span></div>
+            <div class="swatch"><i style="background:var(--ember)"></i><b>Signal</b><span>#FF4D2E</span></div>
+            <div class="swatch"><i style="background:var(--teal)"></i><b>Teal</b><span>#007E6C</span></div>
+          </div>
+          <div class="accent-bar">
+            <div>
+              <span class="k">Try an accent</span>
+              <p>Click a button. The CSS variable changes everywhere on this deck.</p>
+            </div>
+            <div class="seg" role="group" aria-label="Accent colour">
+              <button type="button" class="btn sm active" data-accent="cobalt">Cobalt</button>
+              <button type="button" class="btn sm" data-accent="violet">Violet</button>
+              <button type="button" class="btn sm" data-accent="rose">Rose</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="token-panel type-panel">
+          <div class="tp-head"><span class="k">Typography</span><span class="tp-meta">four roles, bundled locally</span></div>
+          <div class="type-list">
+            <div class="type-row">
+              <span class="type-role">Display</span>
+              <div class="type-specimen display-spec">Make the claim the title.</div>
+              <span class="type-meta">Bricolage Grotesque · 44–128 px · 760</span>
+            </div>
+            <div class="type-row">
+              <span class="type-role">Body</span>
+              <div class="type-specimen body-spec">Write the sentence you would say out loud.</div>
+              <span class="type-meta">Instrument Sans · 16–19 px · 400–650</span>
+            </div>
+            <div class="type-row">
+              <span class="type-role">Accent</span>
+              <div class="type-specimen serif-spec">One line worth keeping.</div>
+              <span class="type-meta">Instrument Serif Italic · 19–31 px</span>
+            </div>
+            <div class="type-row">
+              <span class="type-role">Data</span>
+              <div class="type-specimen mono-spec">w = 0.20 · loss = 8.44</div>
+              <span class="type-meta">JetBrains Mono · 10–14 px</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="take">
+        <span class="take-k">Keep this</span>
+        <p>If the palette feels off, do not add a seventh colour. Change one token and check every slide.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">The accent buttons change CSS variables on :root. Cobalt is the default. Violet and Rose are alternatives for the same role. Everything marked as Accent, including part tags and controls, updates live. Reload restores the default palette.</aside>
+</section>
+
+<!-- =============================================================== 05 CANVAS -->
+<section data-title="Canvas and safe area" data-slide="canvas">
+  <div class="inner">
+    <div class="topline">
+      <span class="part-tag"><i class="mk blue"></i>Part 1 / layout</span>
+      <span class="context">Reference</span>
+    </div>
+    <div class="head">
+      <h2 class="claim">Built on a fixed 1440 × 810 canvas.</h2>
+      <p class="sub">Slides scale to any projector, so every gap can be deliberate. Keep content inside the safe area.</p>
+    </div>
+
+    <div class="body">
+      <div class="canvas-layout">
+        <div class="instrument canvas-lab">
+          <div class="inst-head">
+            <span class="inst-label">slide anatomy</span>
+            <span class="inst-meta">16:9 / not to scale</span>
+          </div>
+          <svg class="canvas-svg" viewBox="0 0 760 430" role="img" aria-label="Diagram of a 1440 by 810 slide with a 1324 by 726 safe area and a miniature slide layout">
+            <rect x="20" y="14" width="720" height="405" rx="5" fill="#151C19" stroke="#7C8A83" stroke-width="1.4"/>
+            <rect x="49" y="31" width="662" height="363" fill="none" stroke="#7B8CFF" stroke-width="1.2" stroke-dasharray="6 6"/>
+            <text x="32" y="410" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9AA69F">canvas 1440 × 810</text>
+            <text x="728" y="410" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#7B8CFF">safe area 1324 × 726</text>
+
+            <!-- miniature slide -->
+            <line x1="49" y1="48" x2="711" y2="48" stroke="rgba(242,243,238,.25)" stroke-width="1"/>
+            <text x="49" y="44" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="600" fill="#B8C1BB">Part 1 / section</text>
+            <text x="711" y="44" text-anchor="end" font-family="Instrument Sans, sans-serif" font-size="9.5" fill="#9AA69F">context</text>
+            <text x="49" y="88" font-family="Bricolage Grotesque, sans-serif" font-size="27" font-weight="750" letter-spacing="-.03em" fill="#F2F3EE">The claim goes here.</text>
+            <text x="49" y="110" font-family="Instrument Sans, sans-serif" font-size="12" fill="#B8C1BB">A one-sentence setup that tells the reader why this matters.</text>
+
+            <!-- left: text stack -->
+            <g>
+              <rect x="49" y="140" width="6" height="6" rx="1.5" fill="#7B8CFF"/>
+              <rect x="64" y="139" width="188" height="7" rx="3.5" fill="rgba(242,243,238,.55)"/>
+              <rect x="49" y="166" width="6" height="6" rx="1.5" fill="#7B8CFF"/>
+              <rect x="64" y="165" width="226" height="7" rx="3.5" fill="rgba(242,243,238,.34)"/>
+              <rect x="49" y="192" width="6" height="6" rx="1.5" fill="#7B8CFF"/>
+              <rect x="64" y="191" width="160" height="7" rx="3.5" fill="rgba(242,243,238,.34)"/>
+            </g>
+
+            <!-- right: instrument panel -->
+            <rect x="360" y="132" width="351" height="196" rx="9" fill="#0E1311" stroke="#45534C" stroke-width="1.3"/>
+            <text x="378" y="155" font-family="JetBrains Mono, monospace" font-size="9" fill="#9AA69F" letter-spacing=".06em">LIVE / INSTRUMENT PANEL</text>
+            <g>
+              <rect x="380" y="254" width="28" height="44" rx="2" fill="#7B8CFF"/>
+              <rect x="420" y="234" width="28" height="64" rx="2" fill="#7B8CFF"/>
+              <rect x="460" y="216" width="28" height="82" rx="2" fill="#D7F53A"/>
+              <rect x="500" y="244" width="28" height="54" rx="2" fill="#7B8CFF"/>
+              <rect x="540" y="224" width="28" height="74" rx="2" fill="#7B8CFF"/>
+              <line x1="378" y1="298" x2="693" y2="298" stroke="rgba(242,243,238,.25)" stroke-width="1"/>
+              <text x="378" y="184" font-family="Bricolage Grotesque, sans-serif" font-size="20" font-weight="700" fill="#F2F3EE">32%</text>
+              <text x="378" y="197" font-family="Instrument Sans, sans-serif" font-size="10" fill="#9AA69F">one number that carries the point</text>
+            </g>
+
+            <!-- take line -->
+            <line x1="49" y1="348" x2="711" y2="348" stroke="rgba(242,243,238,.2)" stroke-width="1"/>
+            <text x="49" y="368" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="600" fill="#9AA69F">Keep this</text>
+            <text x="112" y="369" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="16" fill="#F2F3EE">One line worth remembering.</text>
+            <line x1="49" y1="380" x2="711" y2="380" stroke="rgba(242,243,238,.12)" stroke-width="1" stroke-dasharray="3 5"/>
+          </svg>
+        </div>
+
+        <div class="canvas-side">
+          <div class="spec-hero">
+            <b>16:9</b>
+            <span>1440 × 810 inner canvas.</span>
+          </div>
+          <div class="spec-list">
+            <div><span class="k">Safe area</span><b>1324 × 726</b><small>58 px side padding · 34 px top · 50 px bottom</small></div>
+            <div><span class="k">Body floor</span><b>16 px</b><small>Small labels stop at 10 px and only for real data.</small></div>
+            <div><span class="k">Claim size</span><b>44–48 px</b><small>One or two lines. If it needs three, rewrite it.</small></div>
+          </div>
+          <p class="side-note"><em>The projector is not fixed.</em> Test at 1440 × 900, then once at 2000 × 1125 for padding and alignment.</p>
+        </div>
+      </div>
+
+      <div class="take">
+        <span class="take-k">Keep this</span>
+        <p>If it only fits at one zoom level, it does not fit. Cut the sentence or split the slide.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">The fixed canvas lets Reveal scale everything as one unit. The dashed blue rectangle is the safe area used by the starter. The miniature slide inside the panel shows the shared grammar: top line, claim, evidence, takeaway.</aside>
+</section>
+
+<!-- =============================================================== 06 CODE AND FILES -->
+<section data-title="Code and files" data-slide="code">
+  <div class="inner">
+    <div class="topline">
+      <span class="part-tag"><i class="mk blue"></i>Part 1 / the machine</span>
+      <span class="context">Code</span>
+    </div>
+    <div class="head">
+      <h2 class="claim">Three files. No build step.</h2>
+      <p class="sub">index.html holds slides and copy. styles.css holds the tokens. deck.js only handles navigation and controls.</p>
+    </div>
+
+    <div class="body">
+      <div class="code-layout">
+        <div class="code-side">
+          <div class="code-card deck-code">
+            <div class="cc-head"><span>deck.js / boot</span><span>runs in the browser</span></div>
+<pre><code><span class="tok-kw">const</span> deck = <span class="tok-cls">Reveal</span>;
+deck.<span class="tok-fn">initialize</span>({
+  width: <span class="tok-num">1440</span>,
+  height: <span class="tok-num">810</span>,
+  center: <span class="tok-kw">false</span>,
+  hash: <span class="tok-kw">true</span>,
+  slideNumber: <span class="tok-str">'c / t'</span>,
+  transition: <span class="tok-str">'fade'</span>
+});
+
+<span class="tok-com">// then wire the live controls</span>
+<span class="tok-fn">initDecision</span>(); <span class="tok-fn">initAccents</span>(); <span class="tok-fn">initPace</span>();</code></pre>
+          </div>
+
+          <div class="file-list">
+            <div class="file-row"><b>index.html</b><span>Slides, copy, and layout structure.</span></div>
+            <div class="file-row"><b>styles.css</b><span>Tokens first, then shared chrome, then components.</span></div>
+            <div class="file-row"><b>deck.js</b><span>Slide-jump menu, keyboard guard, live controls.</span></div>
+            <div class="file-row"><b>AGENTS.md</b><span>First question and the branching question flow.</span></div>
+            <div class="file-row"><b>skills/</b><span>Four bundled skill files for the agent to read first.</span></div>
+          </div>
+        </div>
+
+        <div class="run-panel">
+          <div class="rp-head"><span class="k">Run locally</span><span class="rp-tag">zero build</span></div>
+          <div class="terminal">
+            <span><i>$</i> cd deck-foundry</span>
+            <span><i>$</i> python3 -m http.server 8000</span>
+            <span class="term-out">→ http://localhost:8000</span>
+          </div>
+          <div class="tag-row">
+            <span class="chip">local fonts</span><span class="chip">local Reveal</span><span class="chip lime-chip">no npm install</span>
+          </div>
+          <p>To add a library, vendor it under <span class="mono">vendor/</span> and load it locally. Do not paste CDN links into a deck that should open offline.</p>
+          <div class="run-note">
+            <span class="k">Rule of thumb</span>
+            <p>One slide, one claim. If a slide needs a second claim, it is two slides.</p>
+          </div>
+          <div class="after-edit">
+            <span class="k">After every edit</span>
+            <p>Open at 1440 × 900. Check each slide for clipped text, then test every control once.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="take">
+        <span class="take-k">Keep this</span>
+        <p>A deck should open from a folder. If it needs a build step to show a slide, it is not a deck yet.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">The starter is intentionally boring under the hood: three files, one local vendor folder, no package manager. The deck.js snippet is close to the real boot code and uses the same syntax-highlighting spans as the slides.</aside>
+</section>
+
+<!-- =============================================================== 07 OPENER -->
+<section class="opener blue" data-title="Part 2: The build" data-slide="opener">
+  <div class="inner">
+    <div class="topline">
+      <span class="part-tag"><i class="mk lime"></i>Part 2</span>
+      <span class="context">The build / four steps</span>
+    </div>
+    <div class="opener-body">
+      <div class="opener-copy">
+        <h1>Ask less.<br>Cook better.</h1>
+        <p class="opener-sub">One opening question, one compact brief, then the agent builds without nagging for decisions you already delegated.</p>
+        <p class="opener-note">The best collaboration is front-loaded. Lock the direction, then let the work go quiet.</p>
+      </div>
+      <div class="opener-side">
+        <div class="opener-figure">
+          <svg viewBox="0 0 480 150" role="img" aria-label="Four steps: ask, brief, build, ship">
+            <line x1="34" y1="88" x2="446" y2="88" stroke="rgba(242,243,238,.25)" stroke-width="1.2"/>
+            <path d="M34 88 L138 76 L242 82 L346 60 L446 56" fill="none" stroke="#D7F53A" stroke-width="2.2" stroke-linejoin="round"/>
+            <g stroke="#F2F3EE" stroke-width="2">
+              <circle cx="34" cy="88" r="8" fill="#111514"/>
+              <circle cx="138" cy="76" r="8" fill="#111514"/>
+              <circle cx="242" cy="82" r="8" fill="#111514"/>
+              <circle cx="346" cy="60" r="8" fill="#111514"/>
+              <circle cx="446" cy="56" r="9" fill="#D7F53A" stroke="#D7F53A"/>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="rgba(242,243,238,.78)" text-anchor="middle">
+              <text x="34" y="116">ask</text><text x="138" y="116">brief</text><text x="242" y="116">build</text><text x="346" y="116">test</text><text x="446" y="116">ship</text>
+            </g>
+          </svg>
+        </div>
+        <div class="opener-index">
+          <div class="oi-head">In this part</div>
+          <ol>
+            <li><span>01</span>Answer the first question</li>
+            <li><span>02</span>Give the compact brief</li>
+            <li><span>03</span>Plan the pace</li>
+            <li><span>04</span>Ship and test</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Part 2 moves from the system to the collaboration. The agent should ask one question, collect one compact brief, and then cook. The pace planner on the next slide turns a time slot into a realistic slide count.</aside>
+</section>
+
+<!-- =============================================================== 08 PACE PLANNER -->
+<section data-title="Pace planner" data-slide="pace">
+  <div class="inner">
+    <div class="topline">
+      <span class="part-tag"><i class="mk ember"></i>Part 2 / planning</span>
+      <span class="context">Live control</span>
+    </div>
+    <div class="head">
+      <h2 class="claim">Slides follow the clock, not the other way around.</h2>
+      <p class="sub">Set the slot length. The planner suggests a slide count at a comfortable teaching pace, with room for questions.</p>
+    </div>
+
+    <div class="body">
+      <div class="cols wide-l pace-layout">
+        <div class="instrument pace-lab">
+          <div class="inst-head">
+            <span class="inst-label">pace planner</span>
+            <span class="inst-meta">2 min per slide · 20% buffer</span>
+          </div>
+          <div class="pace-hero">
+            <span id="pace-slides">16</span>
+            <span class="pace-unit">slides</span>
+          </div>
+          <p class="pace-sub" id="pace-sub">for a 40-minute slot, leaving 8 min for questions.</p>
+          <div class="pace-split" aria-hidden="true">
+            <div class="ps-labels"><span id="pace-content-label">content · 32 min</span><span id="pace-qa-label">questions · 8 min</span></div>
+            <div class="ps-bar">
+              <i id="pace-content-bar" style="width:80%;background:var(--blue-bright)"></i>
+              <i id="pace-qa-bar" style="width:20%;background:var(--lime)"></i>
+            </div>
+          </div>
+          <div class="pace-stats">
+            <div><span class="k">Suggested range</span><b id="pace-range">13–20</b></div>
+            <div><span class="k">Content time</span><b id="pace-content-time">32 min</b></div>
+            <div><span class="k">Questions</span><b id="pace-qa-time">8 min</b></div>
+          </div>
+        </div>
+
+        <div class="stack pace-side">
+          <div class="lr-panel">
+            <div class="sr-head"><label for="pace-min-slider">Slot length</label><output id="pace-min-out">40 min</output></div>
+            <input type="range" id="pace-min-slider" class="range blue" min="10" max="60" step="1" value="40">
+            <div class="sr-meta"><span>10 min</span><span>Drag to plan</span><span>60 min</span></div>
+          </div>
+          <div class="pace-notes">
+            <div><i class="mk blue"></i><span><b>About two minutes per slide</b>Enough to explain one idea and show one example.</span></div>
+            <div><i class="mk lime"></i><span><b>Keep 20% back</b>For questions, transitions, and the demo that always runs long.</span></div>
+            <div><i class="mk ember"></i><span><b>If the count grows, cut</b>Remove a slide. Do not shrink the type.</span></div>
+          </div>
+          <div class="try-box">
+            <span class="try-k">Try it</span>
+            <p>10 min → 4 slides.<br>30 min → 12 slides.<br>60 min → 24 slides.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="take">
+        <span class="take-k">Keep this</span>
+        <p>A slide count is a time budget. Spend it on purpose.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Drag the slider. The count uses 80% of the slot at about two minutes per slide, so a 40-minute slot gives 32 minutes of content and 8 minutes for questions. The suggested range is plus or minus 20% on pace. Nothing here is a rule from a conference; it is a sane starting point.</aside>
+</section>
+
+<!-- =============================================================== 09 CLOSING -->
+<section class="closing" data-title="Make it yours" data-slide="closing">
+  <div class="inner">
+    <div class="topline">
+      <span class="part-tag"><i class="mk lime"></i>Deck Foundry / HTML slide template</span>
+      <span class="context">Over to you</span>
+    </div>
+    <div class="qa-grid">
+      <div class="qa-copy">
+        <p class="qa-kicker">Ready when you are</p>
+        <h1>Make it<br>yours.</h1>
+        <p class="qa-sub">Answer the first question. Paste a rough brief. Let the agent carry the rest.</p>
+      </div>
+
+      <div class="next-card">
+        <span class="next-k">Your first move</span>
+        <h3>Answer one question.</h3>
+        <ol class="next-steps">
+          <li><span>1</span>Say: let the agent cook, I'll pick, or show me three directions.</li>
+          <li><span>2</span>Add the topic, audience, and slot length.</li>
+          <li><span>3</span>Let the agent lock the design and build.</li>
+        </ol>
+        <div class="next-foot">
+          <span class="k">Full flow</span>
+          <b>AGENTS.md</b>
+          <span>Edit the starter in index.html, styles.css, and deck.js.</span>
+        </div>
+      </div>
+    </div>
+    <div class="qa-foot">
+      <span><b>Deck Foundry</b> / HTML slide template</span>
+      <span>Press Esc for the slide overview · click the slide number to jump</span>
+    </div>
+  </div>
+  <aside class="notes">That is the template. To start a real deck, keep this folder as the base, replace the slides, and let AGENTS.md drive the first conversation. Delete any starter slide you do not need and update the count on the cover.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="vendor/reveal/dist/reveal.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
